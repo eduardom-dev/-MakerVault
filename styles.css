@@ -1,0 +1,309 @@
+/* Shared colors and a local heading font so the page also works offline. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("SpaceGrotesk_700Bold.ttf");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #10254a;
+  --text: #354c69;
+  --blue: #1249b3;
+  --line: #b2c6e0;
+  --silver: linear-gradient(#fff, #e2ebf7 48%, #c9d7e9 51%, #f3f8ff);
+  --heading: "Space Grotesk", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+body {
+  background: #e5eefb;
+  color: var(--text);
+  font: 1rem/1.55 Arial, sans-serif;
+}
+
+.wrap {
+  width: 92%;
+  max-width: 68rem;
+  margin: auto;
+}
+
+h2, h3 {
+  color: var(--ink);
+  font-family: var(--heading);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+a, summary {
+  color: var(--blue);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover, summary:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* Flexbox keeps the navigation and other short rows aligned. */
+header, footer {
+  background: var(--silver);
+}
+
+nav, .brand, .links, .section-heading, .project-meta, summary, footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+nav {
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.8rem 0;
+  row-gap: 0.25rem;
+}
+
+nav a {
+  color: var(--ink);
+  font-size: 0.9375rem;
+}
+
+.brand {
+  font: bold 1.125rem var(--heading);
+  letter-spacing: -0.04em;
+}
+
+.brand span {
+  color: var(--blue);
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.09em;
+  transform: skewX(-15deg);
+}
+
+.links {
+  gap: 2rem;
+}
+
+/* A blue glow behind the title and a thin silver bottom edge. */
+.hero {
+  padding: clamp(2.5rem, 5vw, 4rem) 4%;
+  text-align: center;
+  color: #f0f7ff;
+  background:
+    radial-gradient(ellipse at 50% 130%, #63d9fc, #164bc8 37%, transparent 70%),
+    linear-gradient(#041843, #083a94);
+  border-bottom: 4px solid #b5cbe7;
+  box-shadow: 0 2px 5px #123e7933;
+}
+
+.eyebrow, .category {
+  font: bold 0.875rem/1.4 "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.eyebrow {
+  letter-spacing: 0.22em;
+  color: #c3eaff;
+}
+
+/* Clipping the gradient to the letters gives the text a chrome finish. */
+h1 {
+  width: fit-content;
+  margin: 0.05em auto 0.12em;
+  padding: 0 0.1em;
+  font: bold clamp(2rem, 16.6vw, 9.5rem)/1.1 var(--heading);
+  letter-spacing: -0.07em;
+  transform: skewX(-12deg);
+  background: linear-gradient(#fff 22%, #adcaf2 49%, #648bc6 50%, #e8f8ff 69%, #fff 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.005em white;
+  filter: drop-shadow(0 0.035em 0 #163c81) drop-shadow(0 5px 7px #001c64);
+}
+
+.hero p:last-child {
+  font-size: clamp(1rem, 1.7vw, 1.1875rem);
+  text-shadow: 0 1px 4px #041843;
+}
+
+/* The grid starts with one column so narrow screens stay readable. */
+#projects {
+  padding: 2rem 0;
+}
+
+.section-heading {
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+#project-count, .status {
+  font-size: 0.875rem;
+}
+
+.project-grid, .profile {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.project {
+  min-width: 0;
+  padding: clamp(1.2rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: linear-gradient(120deg, #ffffffed, #f1f7ffbd);
+  box-shadow: inset 0 0 0 2px white, 0 4px 10px #264e8817;
+}
+
+.category {
+  color: var(--blue);
+}
+
+.status {
+  color: #35547a;
+  border: 1px solid #b5cfea;
+  background: #c8e3ff73;
+  border-radius: 2rem;
+  padding: 0.125rem 0.75rem;
+}
+
+h3 {
+  margin: 0.9rem 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+}
+
+/* This rule will size photos added to a project later. */
+.project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1rem 0;
+}
+
+details {
+  margin-top: 1.125rem;
+  border-top: 1px solid #cfdded;
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  padding-top: 0.875rem;
+  min-height: 2.75rem;
+}
+
+summary::after {
+  content: "+";
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+details p, .profile p, .profile ul {
+  margin-top: 0.875rem;
+}
+
+.profile {
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  gap: 2rem;
+}
+
+.profile ul {
+  padding-left: 1.2rem;
+}
+
+.profile li::marker {
+  color: var(--blue);
+}
+
+footer .wrap {
+  padding: 1.25rem 0;
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+}
+
+/* Wider layouts put navigation on one line and projects in two columns. */
+@media (min-width: 32rem) {
+  nav {
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 48rem) {
+  /* With just one result, auto-fit collapses the unused column. */
+  .project-grid {
+    grid-template-columns: repeat(auto-fit, minmax(45%, 1fr));
+  }
+
+  .profile {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+/* Show the controls only after JavaScript has connected the buttons. */
+.filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.25rem;
+  background: #c0d5efab;
+  border: 1px solid #98b2d4;
+  border-radius: 1.5rem;
+  box-shadow: inset 0 2px 4px #36517822, 0 1px 0 white;
+}
+
+button {
+  flex: auto;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  color: var(--ink);
+  background: transparent;
+  font: bold 0.875rem Arial, sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffffff9e;
+}
+
+button[aria-pressed="true"] {
+  color: white;
+  border-color: #063592;
+  background: linear-gradient(#448afb, #1555bf 49%, #063da4 51%, #1370db);
+  box-shadow: inset 0 1px 1px #ffffffaa, 0 2px 4px #173e7255;
+}
+
+@media (min-width: 55rem) {
+  .filters:not([hidden]) {
+    width: auto;
+    margin-left: auto;
+  }
+}

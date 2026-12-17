@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Eduardo Mendez's MakerLab portfolio of 3D printing, laser cutting, electronics and software projects.">
   <title>MakerVault | Eduardo Mendez</title>
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header id="top">
@@ -29,7 +30,16 @@
     <section class="wrap" id="projects">
       <div class="section-heading">
         <h2>Projects</h2>
-        <p id="project-count">4 projects</p>
+        <p id="project-count" aria-live="polite">4 projects</p>
+
+        <!-- Each filter value matches a category on an article below. -->
+        <div class="filters" role="group" aria-label="Filter projects by category" hidden>
+          <button type="button" data-filter="all">All</button>
+          <button type="button" data-filter="printing">3D Printing</button>
+          <button type="button" data-filter="laser">Laser Cutting</button>
+          <button type="button" data-filter="electronics">Electronics</button>
+          <button type="button" data-filter="software">Software</button>
+        </div>
       </div>
 
       <div class="project-grid">
