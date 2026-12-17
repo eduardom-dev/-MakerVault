@@ -23,3 +23,10 @@ For example, a photo of the fitted shadow box could use this markup.
 ```html
 <img src="images/shadow-box.jpg" alt="Laser-cut panels fitted around the 3D print">
 ```
+
+## Layout and style
+
+- In `assets/css/styles.css`, the variables in `:root` name the shared colors and font. Change `--blue` to try a different accent.
+- Flexbox spaces items along a row, including the navigation and each project’s category and status.
+- Grid arranges the projects in a single column by default. The media query at 48rem (usually 768px) adds a second column for wider screens.
+- The title is live text. A gradient clipped to the letters creates the silver finish. `clamp()` sets a minimum size, a preferred size based on the screen width and a maximum size. The Space Grotesk bold font and its SIL Open Font License are in `assets/fonts/`.
